@@ -1,0 +1,355 @@
+https://chatgpt.com/share/690cfd5f-883c-8003-a6d5-983379613ffc
+
+
+
+
+
+
+
+
+{
+  "port": 4545,
+  "protocol": "http",
+  "name": "kubeflow-pipelines-v2beta1-full-mock",
+  "stubs": [
+    /* ---------------- RUNS ---------------- */
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/runs"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "runs": [
+                {
+                  "run_id": "run-101",
+                  "display_name": "train-model",
+                  "status": "Succeeded",
+                  "create_time": "2025-11-06T09:00:00Z",
+                  "start_time": "2025-11-06T09:01:00Z",
+                  "end_time": "2025-11-06T09:10:00Z",
+                  "pipeline_spec": {
+                    "pipeline_id": "pipeline-1",
+                    "version_id": "v1"
+                  }
+                },
+                {
+                  "run_id": "run-102",
+                  "display_name": "evaluate-model",
+                  "status": "Running",
+                  "create_time": "2025-11-06T11:00:00Z"
+                }
+              ],
+              "next_page_token": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST",
+            "path": "/pipeline/apis/v2beta1/runs"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 201,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "run_id": "run-103",
+              "display_name": "new-run",
+              "status": "Pending",
+              "create_time": "2025-11-06T12:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/runs/run-101"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "run_id": "run-101",
+              "display_name": "train-model",
+              "status": "Succeeded",
+              "pipeline_spec": {
+                "pipeline_id": "pipeline-1",
+                "version_id": "v1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "DELETE",
+            "path": "/pipeline/apis/v2beta1/runs/run-999"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 404,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "error": "Run not found",
+              "code": 404
+            }
+          }
+        }
+      ]
+    },
+
+    /* ---------------- PIPELINES ---------------- */
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/pipelines"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "pipelines": [
+                {
+                  "pipeline_id": "pipeline-1",
+                  "display_name": "Train and Evaluate",
+                  "description": "A pipeline for model training and evaluation",
+                  "created_at": "2025-11-01T10:00:00Z"
+                },
+                {
+                  "pipeline_id": "pipeline-2",
+                  "display_name": "Data Preprocessing",
+                  "description": "ETL workflow for cleaning input data",
+                  "created_at": "2025-11-02T12:00:00Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/pipelines/pipeline-1"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "pipeline_id": "pipeline-1",
+              "display_name": "Train and Evaluate",
+              "description": "A pipeline for model training and evaluation"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST",
+            "path": "/pipeline/apis/v2beta1/pipelines"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 201,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "pipeline_id": "pipeline-3",
+              "display_name": "New Mock Pipeline",
+              "description": "Created for testing"
+            }
+          }
+        }
+      ]
+    },
+
+    /* ---------------- PIPELINE VERSIONS ---------------- */
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/pipelines/pipeline-1/versions"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "pipeline_versions": [
+                {
+                  "version_id": "v1",
+                  "display_name": "Initial Version",
+                  "created_at": "2025-10-30T08:00:00Z"
+                },
+                {
+                  "version_id": "v2",
+                  "display_name": "Improved Model Version",
+                  "created_at": "2025-11-05T08:00:00Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+
+    /* ---------------- EXPERIMENTS ---------------- */
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/experiments"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "experiments": [
+                {
+                  "experiment_id": "exp-001",
+                  "display_name": "Baseline Experiment",
+                  "description": "Initial experiment run",
+                  "create_time": "2025-11-03T10:00:00Z"
+                },
+                {
+                  "experiment_id": "exp-002",
+                  "display_name": "New Architecture",
+                  "description": "Experiment with new model",
+                  "create_time": "2025-11-04T11:00:00Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST",
+            "path": "/pipeline/apis/v2beta1/experiments"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 201,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "experiment_id": "exp-003",
+              "display_name": "New Mock Experiment",
+              "create_time": "2025-11-06T13:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+
+    /* ---------------- ERRORS ---------------- */
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "GET",
+            "path": "/pipeline/apis/v2beta1/pipelines/unknown-pipeline"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 404,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "error": "Pipeline not found",
+              "code": 404
+            }
+          }
+        }
+      ]
+    },
+    {
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST",
+            "path": "/pipeline/apis/v2beta1/runs"
+          },
+          "contains": {
+            "body": "invalid"
+          }
+        }
+      ],
+      "responses": [
+        {
+          "is": {
+            "statusCode": 400,
+            "headers": { "Content-Type": "application/json" },
+            "body": {
+              "error": "Invalid run spec provided",
+              "code": 400
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
